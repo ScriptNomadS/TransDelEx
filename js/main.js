@@ -1,7 +1,12 @@
 /**
- * TransExDel — entry point.
+ * ANT-Logistics — entry point.
  * Each feature lives in its own init function so new modules can be added without touching existing ones.
  */
+
+import { initMarquee } from './marquee.js';
+import { initCalculator } from './calculator.js';
+import { initModals } from './modal.js';
+import { initRequestForm } from './request-form.js';
 
 const DESKTOP_QUERY = '(min-width: 68.75em)'; // keep in sync with the CSS breakpoint (1100px)
 
@@ -117,6 +122,10 @@ function init() {
   initMenu();
   initHeaderState();
   initTabs();
+  document.querySelectorAll('[data-marquee]').forEach(initMarquee);
+  initModals();
+  document.querySelectorAll('[data-calculator]').forEach(initCalculator);
+  document.querySelectorAll('#request-form, #calc-form').forEach(initRequestForm);
 }
 
 if (document.readyState === 'loading') {
